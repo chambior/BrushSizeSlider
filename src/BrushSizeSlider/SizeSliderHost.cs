@@ -5,10 +5,10 @@ using System.Windows.Forms;
 namespace BrushSizeSlider;
 
 /// <summary>
-/// Héberge le slider dans la barre d'outils et le synchronise avec la combobox de Paint.NET.
-/// La combobox reste la seule source de vérité : écrire dans son texte déclenche la
-/// validation de Paint.NET, qui met à jour le réglage de taille (et inversement, tout
-/// changement du réglage — molette, raccourcis [ ], boutons ± — réécrit le texte).
+/// Hosts the slider in the toolbar and keeps it in sync with Paint.NET's combobox.
+/// The combobox stays the single source of truth: writing its text triggers Paint.NET's
+/// validation, which updates the brush size setting (and conversely, any change to the
+/// setting — mouse wheel, [ ] shortcuts, ± buttons — rewrites the text).
 /// </summary>
 internal sealed class SizeSliderHost : ToolStripControlHost
 {

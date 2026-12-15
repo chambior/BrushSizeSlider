@@ -1,6 +1,6 @@
 namespace BrushSizeSlider;
 
-/// <summary>Journal minimal dans %TEMP%\BrushSizeSlider.log (écrasé à chaque lancement).</summary>
+/// <summary>Minimal log in %TEMP%\BrushSizeSlider.log (overwritten on each launch).</summary>
 internal static class Log
 {
     private static readonly object sync = new();
@@ -27,7 +27,7 @@ internal static class Log
         }
         catch
         {
-            // Le journal ne doit jamais faire planter Paint.NET.
+            // Logging must never crash Paint.NET.
         }
     }
 }

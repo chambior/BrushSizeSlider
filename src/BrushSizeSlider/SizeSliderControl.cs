@@ -5,8 +5,8 @@ using System.Windows.Forms;
 namespace BrushSizeSlider;
 
 /// <summary>
-/// Slider horizontal à échelle logarithmique (1 → 2000), valeurs entières.
-/// Dessin inspiré du slider de Dureté/Espacement de Paint.NET.
+/// Horizontal slider on a logarithmic scale (1 → 2000), integer values.
+/// Rendering mimics Paint.NET's Hardness/Spacing sliders.
 /// </summary>
 internal sealed class SizeSliderControl : Control
 {
@@ -19,7 +19,7 @@ internal sealed class SizeSliderControl : Control
     private bool tracking;
     private bool hovering;
 
-    /// <summary>Déclenché uniquement quand l'utilisateur change la valeur via le slider.</summary>
+    /// <summary>Raised only when the user changes the value through the slider.</summary>
     public event EventHandler? UserValueChanged;
 
     public SizeSliderControl()
@@ -52,7 +52,7 @@ internal sealed class SizeSliderControl : Control
         }
     }
 
-    // ---- Échelle logarithmique ----
+    // ---- Logarithmic scale ----
 
     private float ValueToFraction(float v)
     {
@@ -99,7 +99,7 @@ internal sealed class SizeSliderControl : Control
         SetFromUser(FractionToValue((float)(x - tr.Left) / tr.Width));
     }
 
-    // ---- Souris ----
+    // ---- Mouse ----
 
     protected override void OnMouseDown(MouseEventArgs e)
     {
@@ -140,7 +140,7 @@ internal sealed class SizeSliderControl : Control
 
     protected override void OnMouseWheel(MouseEventArgs e)
     {
-        // Pas proportionnel (~10 %), au minimum 1 ; Ctrl = pas de 1.
+        // Proportional step (~10%), at least 1; Ctrl = step of 1.
         int notches = e.Delta / SystemInformation.MouseWheelScrollDelta;
         if (notches == 0)
         {
@@ -169,12 +169,12 @@ internal sealed class SizeSliderControl : Control
         base.OnMouseLeave(e);
     }
 
-    // ---- Dessin ----
+    // ---- Painting ----
 
     protected override void OnPaint(PaintEventArgs e)
     {
         Graphics g = e.Graphics;
-        // Mêmes couleurs que les sliders natifs Dureté/Espacement (relevées en thème clair et sombre).
+        // Same colors as the native Hardness/Spacing sliders (sampled in light and dark themes).
         Color back = Parent?.BackColor ?? SystemColors.Control;
         Color trackBack = Color.FromArgb(0xCF, 0xCF, 0xCF);
         Color border = Color.FromArgb(0xA0, 0xA0, 0xA0);

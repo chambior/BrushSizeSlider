@@ -3,10 +3,9 @@ using System.Windows.Forms;
 namespace BrushSizeSlider;
 
 /// <summary>
-/// Attend que la fenêtre principale de Paint.NET existe, puis insère le slider à côté de la
-/// combobox de taille de pinceau. Ne dépend que de l'API WinForms publique et du nom de
-/// l'élément "brushSizeComboBox" : si une mise à jour change ça, le slider n'apparaît
-/// simplement pas (aucun plantage).
+/// Waits for Paint.NET's main window to exist, then inserts the slider next to the brush
+/// size combobox. Relies only on the public WinForms API and on the "brushSizeComboBox"
+/// item name: if an update changes that, the slider simply doesn't appear (no crash).
 /// </summary>
 internal static class Injector
 {
@@ -44,7 +43,7 @@ internal static class Injector
             Stop();
             return;
         }
-        // Une seule tentative en file à la fois sur le thread UI.
+        // Only one attempt queued on the UI thread at a time.
         if (Interlocked.CompareExchange(ref attemptQueued, 1, 0) != 0)
         {
             return;
@@ -84,7 +83,7 @@ internal static class Injector
         }
         catch (Exception)
         {
-            // Collection modifiée, fenêtre en cours de destruction, etc. : on réessaie plus tard.
+            // Collection modified, window being destroyed, etc.: try again later.
             attemptQueued = 0;
         }
     }

@@ -3,9 +3,9 @@ using PaintDotNet.FileTypes;
 namespace BrushSizeSlider;
 
 /// <summary>
-/// Point d'entrée. Paint.NET instancie toutes les fabriques de FileType au démarrage
-/// (thread d'arrière-plan). On ne déclare aucun format : le plugin n'apparaît nulle part,
-/// on s'en sert uniquement pour lancer l'injection du slider dans la barre d'outils.
+/// Entry point. Paint.NET instantiates every FileType factory at startup (on a background
+/// thread). No file type is declared, so the plugin shows up nowhere in the UI; it is only
+/// used to kick off injecting the slider into the toolbar.
 /// </summary>
 public sealed class BrushSizeSliderFactory : IFileTypeFactory
 {
