@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Doit correspondre au runtime embarqué par Paint.NET (voir paintdotnet.runtimeconfig.json) -->
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>BrushSizeSlider</AssemblyName>
+    <RootNamespace>BrushSizeSlider</RootNamespace>
+    <Version>1.0.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <!-- Dossier de Paint.NET contre lequel compiler -->
+    <PdnDir Condition="'$(PdnDir)' == ''">$(MSBuildThisFileDirectory)..\..\paint.net.5.2.1.portable.x64</PdnDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Seule l'API publique des plugins FileType est utilisée ; rien de interne à paintdotnet.dll -->
+    <Reference Include="PaintDotNet.FileTypes"><HintPath>$(PdnDir)\PaintDotNet.FileTypes.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PaintDotNet.Primitives"><HintPath>$(PdnDir)\PaintDotNet.Primitives.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PaintDotNet.ObjectModel"><HintPath>$(PdnDir)\PaintDotNet.ObjectModel.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PaintDotNet.ComponentModel"><HintPath>$(PdnDir)\PaintDotNet.ComponentModel.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PaintDotNet.Fundamentals"><HintPath>$(PdnDir)\PaintDotNet.Fundamentals.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PaintDotNet.Base"><HintPath>$(PdnDir)\PaintDotNet.Base.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

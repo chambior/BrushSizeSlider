@@ -1,0 +1,8 @@
+# Paint.NET de référence (binaires tiers, non redistribués)
+paint.net.*/
+
+# Build
+bin/
+obj/
+*.user
+.vs/
